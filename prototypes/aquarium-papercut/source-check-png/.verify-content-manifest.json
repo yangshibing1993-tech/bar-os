@@ -1,0 +1,7 @@
+{
+  "tool": "verify-content",
+  "version": 1,
+  "files": [
+    "README.txt"
+  ]
+}

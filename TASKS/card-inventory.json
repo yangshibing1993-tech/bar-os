@@ -1,0 +1,394 @@
+[
+  {
+    "id": "main",
+    "title": "当前任务",
+    "desc": "当前项目、任务进度与关键状态",
+    "tag": "FOCUS",
+    "sizes": [
+      "M",
+      "T",
+      "L",
+      "XL"
+    ],
+    "defaultSize": null,
+    "group": "system"
+  },
+  {
+    "id": "gpu",
+    "title": "显卡",
+    "desc": "利用率、温度、显存与进程",
+    "tag": "NVIDIA · DEMO",
+    "sizes": [
+      "S",
+      "M",
+      "T",
+      "L"
+    ],
+    "defaultSize": null,
+    "group": "system"
+  },
+  {
+    "id": "cpu",
+    "title": "处理器",
+    "desc": "核心负载、频率、温度与功耗",
+    "tag": "16 CORES · DEMO",
+    "sizes": [
+      "S",
+      "M",
+      "T",
+      "L"
+    ],
+    "defaultSize": null,
+    "group": "system"
+  },
+  {
+    "id": "music",
+    "title": "QQ 音乐",
+    "desc": "正在播放、进度控制与最近播放",
+    "tag": "NOW PLAYING · DEMO",
+    "sizes": [
+      "S",
+      "M",
+      "T",
+      "W",
+      "L"
+    ],
+    "defaultSize": null,
+    "group": "system"
+  },
+  {
+    "id": "memory",
+    "title": "内存",
+    "desc": "使用量、提交量与缓存",
+    "tag": "64 GB · DEMO",
+    "sizes": [
+      "S",
+      "M",
+      "T",
+      "L"
+    ],
+    "defaultSize": "S",
+    "group": "system"
+  },
+  {
+    "id": "hardware",
+    "title": "性能",
+    "desc": "处理器、显卡与内存一卡总览",
+    "tag": "SYSTEM METRICS · DEMO",
+    "sizes": [
+      "S",
+      "M",
+      "X",
+      "XL"
+    ],
+    "defaultSize": "M",
+    "group": "system"
+  },
+  {
+    "id": "network",
+    "title": "网络",
+    "desc": "实时上下行速度与应用占用",
+    "tag": "ETHERNET · DEMO",
+    "sizes": [
+      "S",
+      "M",
+      "T",
+      "L"
+    ],
+    "defaultSize": "S",
+    "group": "system"
+  },
+  {
+    "id": "events",
+    "title": "活动记录",
+    "desc": "应用与任务最近事件",
+    "tag": "RECENT ACTIVITY",
+    "sizes": [
+      "M",
+      "T",
+      "W",
+      "L"
+    ],
+    "defaultSize": "M",
+    "group": "system"
+  },
+  {
+    "id": "apps",
+    "title": "常用应用",
+    "desc": "运行状态与一键唤起",
+    "tag": "7 RUNNING",
+    "sizes": [
+      "M",
+      "T",
+      "W",
+      "L"
+    ],
+    "defaultSize": "M",
+    "group": "system"
+  },
+  {
+    "id": "agents",
+    "title": "智能体",
+    "desc": "三家额度、Token、费用与当前项目",
+    "tag": "PROJECT STATUS · DEMO USAGE",
+    "sizes": [
+      "S",
+      "M",
+      "X",
+      "XL"
+    ],
+    "defaultSize": "XL",
+    "group": "agent"
+  },
+  {
+    "id": "kimi",
+    "title": "Kimi 智能体",
+    "desc": "订阅额度、今日 Token 与费用",
+    "tag": null,
+    "sizes": [
+      "H",
+      "V"
+    ],
+    "defaultSize": "H",
+    "group": "agent"
+  },
+  {
+    "id": "cursor",
+    "title": "Cursor 智能体",
+    "desc": "每周额度、今日 Token 与费用",
+    "tag": null,
+    "sizes": [
+      "H",
+      "V"
+    ],
+    "defaultSize": "H",
+    "group": "agent"
+  },
+  {
+    "id": "dsh",
+    "title": "DSH 智能体",
+    "desc": "API 余额、今日 Token 与成本",
+    "tag": null,
+    "sizes": [
+      "H",
+      "V"
+    ],
+    "defaultSize": "H",
+    "group": "agent"
+  },
+  {
+    "id": "browser",
+    "title": "快捷浏览器",
+    "desc": "输入网址，卡片内网页与视频",
+    "tag": "WEB · VIDEO",
+    "sizes": [
+      "S",
+      "M",
+      "T",
+      "W",
+      "L"
+    ],
+    "defaultSize": "L",
+    "group": "break"
+  },
+  {
+    "id": "aquarium",
+    "title": "像素水族箱",
+    "desc": "三条小鱼与可切换水域",
+    "tag": "PIXEL AQUARIUM",
+    "sizes": [
+      "S",
+      "M",
+      "T",
+      "L"
+    ],
+    "defaultSize": "M",
+    "group": "break"
+  },
+  {
+    "id": "whack",
+    "title": "打地鼠",
+    "desc": "30 秒触控解压小游戏",
+    "tag": "30-SECOND GAME",
+    "sizes": [
+      "S",
+      "M",
+      "T",
+      "L"
+    ],
+    "defaultSize": "M",
+    "group": "break"
+  },
+  {
+    "id": "weather",
+    "title": "天气",
+    "desc": "日期、中文天气与逐小时预报",
+    "tag": null,
+    "sizes": [
+      "S",
+      "M",
+      "W"
+    ],
+    "defaultSize": "M",
+    "group": "system"
+  },
+  {
+    "id": "offwork",
+    "title": "下班倒计时",
+    "desc": "09:00–18:00 · 今日进度与日落线",
+    "tag": "09—18",
+    "sizes": [
+      "U",
+      "H"
+    ],
+    "defaultSize": "H",
+    "group": "system"
+  },
+  {
+    "id": "water",
+    "title": "喝水提醒",
+    "desc": "250 ml 一杯 · 45 分钟提醒",
+    "tag": null,
+    "sizes": [
+      "U",
+      "H"
+    ],
+    "defaultSize": "U",
+    "group": "system"
+  },
+  {
+    "id": "tetris",
+    "title": "像素俄罗斯方块",
+    "desc": "2×4 · 左右移动、旋转与消行",
+    "tag": "2×4 ARCADE",
+    "sizes": [
+      "T"
+    ],
+    "defaultSize": "T",
+    "group": "break"
+  },
+  {
+    "id": "snake",
+    "title": "像素贪吃蛇",
+    "desc": "3×3 · 鼠标方向控制",
+    "tag": "3×3 ARCADE",
+    "sizes": [
+      "B"
+    ],
+    "defaultSize": "B",
+    "group": "break"
+  },
+  {
+    "id": "toilet",
+    "title": "带薪拉屎",
+    "desc": "1×1 迷你计时 · 今日累计",
+    "tag": "BREAK TIMER",
+    "sizes": [
+      "U"
+    ],
+    "defaultSize": "U",
+    "group": "break"
+  },
+  {
+    "id": "smoke",
+    "title": "带薪抽烟",
+    "desc": "1×1 迷你计时 · 今日累计",
+    "tag": "BREAK TIMER",
+    "sizes": [
+      "U"
+    ],
+    "defaultSize": "U",
+    "group": "break"
+  },
+  {
+    "id": "worktime",
+    "title": "项目工时",
+    "desc": "前台应用与项目每日有效工时",
+    "tag": "FOCUS TIME · LOCAL",
+    "sizes": [
+      "S",
+      "M",
+      "T"
+    ],
+    "defaultSize": "M",
+    "group": "system"
+  },
+  {
+    "id": "mouse",
+    "title": "鼠标里程",
+    "desc": "光标轨迹距离与左右点击",
+    "tag": "POINTER · LOCAL",
+    "sizes": [
+      "H",
+      "S",
+      "M"
+    ],
+    "defaultSize": "H",
+    "group": "system"
+  },
+  {
+    "id": "shortcuts",
+    "title": "上下文快捷键",
+    "desc": "跟随前台应用切换的本地快捷键",
+    "tag": "APP CONTEXT · LOCAL",
+    "sizes": [
+      "S",
+      "M",
+      "T"
+    ],
+    "defaultSize": "M",
+    "group": "system"
+  },
+  {
+    "id": "render",
+    "title": "渲染输出监视",
+    "desc": "指定目录的新帧、容量与缩略图",
+    "tag": "FILE WATCH · LOCAL",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "defaultSize": "M",
+    "group": "system"
+  },
+  {
+    "id": "discover",
+    "title": "新歌推荐",
+    "desc": "发现新曲 · 推荐源演示",
+    "tag": "SOURCE DEMO",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "defaultSize": "M",
+    "group": "system"
+  },
+  {
+    "id": "albumwall",
+    "title": "每日专辑墙",
+    "desc": "今天听过的封面与专辑",
+    "tag": "TODAY · DEMO",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "defaultSize": "L",
+    "group": "system"
+  },
+  {
+    "id": "playtime",
+    "title": "播放时长徽章",
+    "desc": "今日目标、七天趋势与成就",
+    "tag": "LOCAL DEMO",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "defaultSize": "M",
+    "group": "system"
+  }
+]

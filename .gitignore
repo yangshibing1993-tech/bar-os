@@ -1,0 +1,67 @@
+# ── 依赖 ──────────────────────────────────────────────
+node_modules/
+
+# ── 构建产物 ──────────────────────────────────────────
+native/build/
+dist/
+
+# ── 运行时生成的个人数据（采集器会重新生成，不要提交真实数据）─
+data/*.json
+data/*.js
+!data/dock-icons.js
+!data/*.example.json
+!data/*.example.js
+
+# ── 密钥与本地配置 ────────────────────────────────────
+.env
+.env.*
+!.env.example
+.endfield-auth.json
+
+# ── 验证 / 预览产物（生成物，可覆盖）───────────────────
+test-results/
+previews/
+
+# ── 采集器缓存 ────────────────────────────────────────
+.collector-cache/
+.app-icon-cache/
+
+# ── 编辑器 / Agent 工作区状态 ──────────────────────────
+.agents/
+.cursor/
+.skill-runtime/
+.workbuddy/
+baros-cursor-*/
+.vscode/
+.idea/
+*.code-workspace
+
+# ── Python ────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+
+# ── 日志与调试产物 ────────────────────────────────────
+*.log
+*.jsonl
+hid-probe-*
+
+# ── 第三方 vendored 内容（不随包发布，见 README「第三方」）─
+integrations/
+
+# ── vendored SDK 的冗余文件（构建不需要，见 THIRD_PARTY_NOTICES.md）─
+*.nupkg
+native/media-sdk.zip
+native/**/*.xml
+
+# ── 本仓库自己的源码打包产物 ──────────────────────────
+BAROS-*-src.zip
+
+# ── 本地参考、第三方检出与临时调试脚本 ────────────────
+research/
+_cursor.mjs
+
+# ── 系统文件 ──────────────────────────────────────────
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,12 @@
+# 统一以 LF 存储，避免 Windows 工具重写文件产生整文件 diff
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.nupkg binary
+*.zip binary
+*.dll binary
+*.exe binary
+*.winmd binary

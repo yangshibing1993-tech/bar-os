@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2941">
+  <link rel="icon" href="data:,">
+  <title>纸海 · 十层生态剪纸鱼缸</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main id="app" aria-label="十层生态剪纸鱼缸动态样张">
+    <div id="scene"></div>
+    <div class="paper-ui">
+      <header class="masthead">
+        <p class="eyebrow">Paper reef · Living layers</p>
+        <h1>纸海</h1>
+        <p class="subtitle">13 种鱼 + 5 鱼小队 + 海马伴游 · 10 层活动空间 / 7 个彩蛋</p>
+      </header>
+      <span class="study-tag">STUDY 03 · LIVING LAYERS</span>
+      <div class="live-stats live-only" id="stats" aria-hidden="true"></div>
+      <p class="hint">同屏最多 30 鱼 · 1 彩蛋 · 同类分层</p>
+      <section class="controls" aria-label="动画控制">
+        <button class="play" id="play" type="button" aria-label="暂停动画">
+          <svg id="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+        </button>
+        <input class="timeline" id="timeline" type="range" min="0" max="240" step="0.05" value="0" aria-label="动画时间">
+        <output class="time" id="time" for="timeline">000.00 / 240</output>
+      </section>
+    </div>
+    <div class="loading" id="loading">正在唤醒十层纸海生态…</div>
+    <div class="error" id="error" role="alert"></div>
+  </main>
+  <script type="module" src="./src/scene.js"></script>
+</body>
+</html>

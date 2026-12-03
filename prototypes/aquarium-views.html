@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=2560, initial-scale=1" />
+    <title>鱼缸 · 顶视图/访客 样板</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #0b1016; }
+      body { font-family: "Helvetica Neue", Arial, "Microsoft YaHei", "PingFang SC", sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+      .wall { position: fixed; inset: 0; background:
+        radial-gradient(ellipse at 8% 4%, rgba(255,255,255,.98) 0, rgba(255,255,255,0) 40%),
+        radial-gradient(ellipse at 58% 108%, rgba(110,184,255,.76) 0, rgba(110,184,255,0) 46%),
+        radial-gradient(ellipse at 96% 8%, rgba(167,216,255,.9) 0, rgba(167,216,255,0) 40%),
+        linear-gradient(125deg,#f8fcff,#d8edff 52%,#f4faff); }
+      .stage { position: fixed; inset: 0; display: grid; place-items: center; }
+      .card { position: relative; width: 2441px; height: 526px; border-radius: 22px; overflow: clip; background: transparent; isolation: isolate; }
+      .card .glass { position: absolute; inset: 0; border-radius: inherit; backdrop-filter: blur(6px) saturate(140%); -webkit-backdrop-filter: blur(6px) saturate(140%); }
+      .card canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .card .rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 2px rgba(255,255,255,.2), inset 0 -1px 2px rgba(0,0,0,.45); }
+      .hud { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-rows: auto 1fr auto; padding: 18px 22px 40px; pointer-events: none; }
+      .hud-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+      .brand h1 { margin: 0; font-size: 22px; font-weight: 600; color: #f2f8fb; line-height: 1.15; }
+      .brand .tag { display: block; margin-top: 6px; font-size: 14px; letter-spacing: .08em; color: rgba(226,240,247,.66); }
+      .brand .hint { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: rgba(226,240,247,.6); }
+      .brand .hint b { font-weight: 500; color: rgba(232,245,251,.9); }
+      .metrics { display: flex; align-items: flex-start; padding-top: 2px; }
+      .metric { display: grid; gap: 2px; padding: 0 20px; border-left: 1px solid rgba(255,255,255,.14); }
+      .metric:first-child { border-left: 0; }
+      .metric span { font-size: 14px; color: rgba(226,240,247,.66); }
+      .metric b { font-size: 20px; font-weight: 600; color: #eef7fb; font-variant-numeric: tabular-nums; }
+      .metric b small { margin-left: 2px; font-size: 14px; font-weight: 500; color: rgba(226,240,247,.62); }
+      .hud-bottom { display: flex; align-items: flex-end; justify-content: flex-end; gap: 12px; }
+      .btn { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.1); color: #f0f8fc; font: 500 16px/1 inherit; font-family: inherit; cursor: pointer; backdrop-filter: blur(10px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,.28); }
+      .btn:hover { background: rgba(255,255,255,.17); }
+      .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .devbar { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 20; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(8,14,20,.82); border: 1px solid rgba(255,255,255,.14); }
+      .devbar button { height: 30px; padding: 0 14px; border-radius: 999px; border: 0; background: transparent; color: rgba(255,255,255,.68); font: 500 13px/1 inherit; font-family: inherit; cursor: pointer; }
+      .devbar button.on { background: rgba(255,255,255,.14); color: #fff; }
+      body.hide-dev .devbar { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="wall"></div>
+    <div class="stage">
+      <article class="card" id="card" aria-label="鱼缸">
+        <div class="glass"></div>
+        <canvas id="tank"></canvas>
+        <div class="rim"></div>
+        <div class="hud">
+          <header class="hud-top">
+            <div class="brand">
+              <h1>鱼缸</h1>
+              <span class="tag">AQUARIUM · 本地存档</span>
+              <p class="hint" id="hint"><b>点水面撒食</b> · 悬停鱼看名字 · 按 V 切视角</p>
+            </div>
+            <div class="metrics">
+              <div class="metric"><span>水质</span><b><i id="vQuality">76</i><small>%</small></b></div>
+              <div class="metric"><span>饱食</span><b><i id="vFood">42</i><small>%</small></b></div>
+              <div class="metric"><span>鱼</span><b><i id="vFish">4</i><small> / 8</small></b></div>
+            </div>
+          </header>
+          <div></div>
+          <footer class="hud-bottom">
+            <button class="btn" type="button" id="toggleView">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 0 0-8 8h3l-3.5 4L0 12h3a11 11 0 0 1 9-9.6V4Z"/><path d="M12 20a8 8 0 0 0 8-8h-3l3.5-4L24 12h-3a11 11 0 0 1-9 9.6V20Z"/></svg>
+              <span id="viewLabel">顶视</span>
+            </button>
+            <button class="btn" type="button" id="changeWater">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.3 4.1 5.5 7 5.5 9.7a5.5 5.5 0 0 1-11 0c0-2.7 2.2-5.6 5.5-9.7Z"/><path d="M9.4 13.2a2.7 2.7 0 0 0 2.6 2.9"/></svg>
+              换水
+            </button>
+          </footer>
+        </div>
+      </article>
+    </div>
+    <div class="devbar">
+      <button data-t="day" class="on">白天</button>
+      <button data-t="night">夜间</button>
+      <button data-view="side">侧视</button>
+      <button data-view="top">顶视</button>
+      <button data-act="visit">来客</button>
+    </div>
+    <script>
+      const W = 2441, H = 526, CELL = 10;
+      const COLS = Math.floor(W / CELL), ROWS = Math.floor(H / CELL);
+      const params = new URLSearchParams(location.search);
+      if (params.get('clean') === '1') document.body.classList.add('hide-dev');
+      let view = params.get('view') || 'side';
+
+      const canvas = document.getElementById('tank');
+      const ctx = canvas.getContext('2d');
+      canvas.width = W; canvas.height = H;
+      const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+      const bctx = bg.getContext('2d');
+      const bloom = document.createElement('canvas'); bloom.width = Math.ceil(W / 6); bloom.height = Math.ceil(H / 6);
+      const blctx = bloom.getContext('2d');
+
+      const THEMES = {
+        day: { base: 'rgba(2,9,14,0.9)', top: 'rgba(46,120,158,0.13)', bed: 'rgba(0,0,0,0.32)', plant: ['#37dd6d', '#23b551', '#158038'], leaf: ['#46e97c', '#2bc55d'], water: ['#7ce8ff', '#2fbce9', '#1878a8'], spark: '#e8fbff', dim: 1 },
+        dusk: { base: 'rgba(10,6,10,0.9)', top: 'rgba(240,140,70,0.12)', bed: 'rgba(0,0,0,0.36)', plant: ['#2fb45c', '#1d8f47', '#126532'], leaf: ['#3cc76a', '#24994c'], water: ['#8fdcff', '#2f9fd0', '#16638c'], spark: '#ffe8cf', dim: 0.84 },
+        night: { base: 'rgba(1,3,7,0.93)', top: 'rgba(30,90,140,0.08)', bed: 'rgba(0,0,0,0.42)', plant: ['#1d9e4c', '#147338', '#0b4d25'], leaf: ['#25b056', '#178a42'], water: ['#6fd0ee', '#1f86c8', '#0f4f78'], spark: '#bfeaff', dim: 0.62 }
+      };
+      const hourKey = (h) => (h >= 7 && h < 18 ? 'day' : h >= 18 && h < 23 ? 'dusk' : 'night');
+      let themeKey = params.get('t') || hourKey(new Date().getHours());
+      let T = THEMES[themeKey] || THEMES.day;
+
+      const SPECIES = [
+        { key: 'blue', label: '蓝吊', main: '#1f7ae0', hi: '#74c2ff', tail: '#14509a' },
+        { key: 'clown', label: '小丑鱼', main: '#ff7a2f', hi: '#ffbf7a', tail: '#c2420f' },
+        { key: 'cyan', label: '青鳉', main: '#17c9b6', hi: '#8ffff0', tail: '#0c8a7c' },
+        { key: 'violet', label: '紫罗兰', main: '#8f5cff', hi: '#cbb0ff', tail: '#5b34ad' }
+      ];
+      const scale = (g) => 0.9 + Math.max(0, Math.min(100, g)) * 0.0045;
+
+      // 3D 鱼：x 长 / d 深(0前墙..1后墙) / z 高
+      const fish = [
+        { sp: SPECIES[0], growth: 66, x: 500, d: 0.25, z: 300, tx: 500, tz: 300, td: 0.25, dir: 1, phase: 0.4, wag: 5 },
+        { sp: SPECIES[1], growth: 38, x: 1200, d: 0.55, z: 220, tx: 1200, tz: 220, td: 0.55, dir: -1, phase: 2.1, wag: 6 },
+        { sp: SPECIES[2], growth: 22, x: 1800, d: 0.75, z: 160, tx: 1800, tz: 160, td: 0.75, dir: 1, phase: 3.6, wag: 5.5 },
+        { sp: SPECIES[3], growth: 8, x: 900, d: 0.4, z: 360, tx: 900, tz: 360, td: 0.4, dir: -1, phase: 4.9, wag: 4.8 }
+      ];
+      const depthRow = (d) => 48 - d * 44; // 前墙(0)→第48行，后墙(1)→第4行
+
+      // 访客
+      const VISITORS = {
+        turtle: { label: '海龟', depth: 0.5, z: 320, speed: 40 },
+        ufo: { label: 'UFO', depth: 0.68, z: 72, speed: 60, hover: true }
+      };
+      let visitors = [];
+      let nextVisit = 3;
+      const spawnVisitor = (kind) => {
+        const v = VISITORS[kind];
+        const right = Math.random() > 0.5;
+        visitors.push({ kind, x: right ? -60 : W + 60, dir: right ? 1 : -1, depth: v.depth, z: v.z, t: 0, phase: Math.random() * 6, hoverT: 0 });
+      };
+
+      function plot(c, r, color, alpha) {
+        if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return;
+        const px = c * CELL + CELL / 2, py = r * CELL + CELL / 2;
+        const a = alpha * T.dim;
+        ctx.globalAlpha = a; ctx.fillStyle = color;
+        ctx.fillRect(px - 3.3, py - 3.3, 6.6, 6.6);
+        blctx.globalAlpha = a; blctx.fillStyle = color;
+        blctx.fillRect(px / 6 - 1, py / 6 - 1, 2.2, 2.2);
+        ctx.globalAlpha = 1; blctx.globalAlpha = 1;
+      }
+
+      function buildBackground() {
+        bctx.clearRect(0, 0, W, H);
+        bctx.fillStyle = T.base; bctx.fillRect(0, 0, W, H);
+        const g = bctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, T.top); g.addColorStop(0.5, 'rgba(0,0,0,0)'); g.addColorStop(1, T.bed);
+        bctx.fillStyle = g; bctx.fillRect(0, 0, W, H);
+        bctx.fillStyle = 'rgba(130,180,210,0.075)';
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) bctx.fillRect(c * CELL + 4, r * CELL + 4, 2, 2);
+      }
+
+      /* ---------- 侧视 ---------- */
+      const SAND = [], PLANTS = [];
+      {
+        const rnd = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        const pr = rnd(4242);
+        for (let i = 0; i < 46; i++) SAND.push({ c: Math.round(pr() * COLS), r: 46 - Math.round(pr() * 5), a: 0.1 + pr() * 0.22 });
+        [[17,20,3],[41,13,5],[101,26,11],[122,17,13],[160,22,31],[191,21,19],[213,14,23],[222,25,29]].forEach(([cx, h, seed], idx) => {
+          const rr = rnd(seed * 97 + 7), dots = []; let off = 0;
+          for (let i = 0; i < h; i++) { off += (rr() - 0.5) * 0.34; const c = Math.round(cx + off); dots.push({ r: 49 - i, c, i, leaf: false }); if (i > 2 && rr() < 0.5) { const s = rr() < 0.5 ? 1 : -1; dots.push({ r: 49 - i, c: c + s, i, leaf: true }); } }
+          PLANTS.push({ dots, h, phase: idx * 1.7 + rr() * 2 });
+        });
+      }
+      function drawWaterSide(t) {
+        for (let ri = 0; ri < 2; ri++) for (let c = 0; c < COLS; c++) {
+          const wave = Math.sin(c * 0.15 - t * 1.3 + ri * 0.7), sp = (c * 13 + ri * 31) % 19 === 0;
+          plot(c, 49 + ri, sp ? T.spark : T.water[ri], Math.max(0.1, Math.min(0.95, sp ? 0.65 + wave * 0.12 : 0.38 + wave * 0.16)));
+        }
+      }
+      function drawPlantsSide(t) {
+        for (const p of PLANTS) for (const d of p.dots) {
+          const sway = Math.sin(t * 0.9 + p.phase + d.i * 0.24) * (d.i / p.h) * 2.4, c = d.c + Math.round(sway);
+          plot(c, d.r, d.leaf ? (d.i % 2 ? T.leaf[0] : T.leaf[1]) : d.i > p.h * 0.72 ? T.plant[0] : d.i > p.h * 0.38 ? T.plant[1] : T.plant[2], 0.92);
+        }
+        for (const s of SAND) plot(s.c, s.r, '#9fd8ff', s.a);
+      }
+      function drawFishSide(f, t) {
+        const s = scale(f.growth), rx = 5 * s, ry = 2 * s, cx = Math.round(f.x / CELL), cy = Math.round((f.z + Math.sin(t * 1.7 + f.phase) * 2) / CELL);
+        const wag = Math.sin(t * f.wag + f.phase) * 1.2, tailX = cx - f.dir * Math.round(rx * 0.92), len = Math.max(2, Math.round(2.6 * s));
+        for (let i = 1; i <= len; i++) { const x = tailX - f.dir * i, sp = Math.round(i * 0.9), wy = Math.round(wag * (i / len)); plot(x, cy - sp + wy, f.sp.tail, 0.95); plot(x, cy + sp - wy, f.sp.tail, 0.95); if (i <= len * 0.55) plot(x, cy + Math.round(wag * 0.4), f.sp.tail, 0.7); }
+        for (let y = -Math.ceil(ry); y <= Math.ceil(ry); y++) for (let x = -Math.ceil(rx); x <= Math.ceil(rx); x++) { const nx = x / rx, ny = y / ry, d = nx * nx + ny * ny; if (d <= 1) plot(cx + f.dir * x, cy + y, d > 0.78 ? f.sp.hi : f.sp.main, (d > 0.92 ? 0.6 : 0.98)); }
+        plot(cx - f.dir, cy - Math.ceil(ry) - 1, f.sp.hi, 0.7); plot(cx, cy - Math.ceil(ry) - 1, f.sp.hi, 0.45);
+        plot(cx + f.dir * Math.round(rx * 0.66), cy - Math.max(1, Math.round(ry * 0.4)), '#03121c', 1);
+      }
+
+      /* ---------- 顶视 ---------- */
+      function drawRimTop() {
+        const x0 = 2, x1 = COLS - 3, y0 = 3, y1 = ROWS - 3;
+        for (let c = x0; c <= x1; c++) { plot(c, y0, T.water[1], 0.5); plot(c, y1, T.water[1], 0.5); }
+        for (let r = y0; r <= y1; r++) { plot(x0, r, T.water[1], 0.5); plot(x1, r, T.water[1], 0.5); }
+        for (let c = x0 + 1; c <= x1 - 1; c++) { if (c % 3 === 0) { plot(c, y0 + 1, T.water[2], 0.18); plot(c, y1 - 1, T.water[2], 0.18); } }
+      }
+      const ROSETTES = [[17, 0.3], [41, 0.6], [101, 0.75], [122, 0.2], [160, 0.5], [191, 0.8], [213, 0.35], [222, 0.62]];
+      function drawPlantsTop(t) {
+        for (const [cx, d] of ROSETTES) {
+          const r = Math.round(depthRow(d));
+          const c = Math.round(cx + Math.sin(t * 0.8 + cx) * 1.5);
+          plot(c, r, T.plant[0], 0.95);
+          for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + cx; plot(c + Math.round(Math.cos(a) * 1.6), r + Math.round(Math.sin(a) * 1.6), k % 2 ? T.plant[1] : T.plant[2], 0.8); }
+        }
+      }
+      const GRAVEL = [];
+      {
+        const pr = (() => { let s = 777; return () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+        for (let i = 0; i < 90; i++) GRAVEL.push({ c: 5 + Math.round(pr() * (COLS - 10)), r: 30 + Math.round(pr() * 17), a: 0.08 + pr() * 0.16 });
+        for (const [cx, cy] of [[80, 42], [150, 38], [230, 40]]) for (let dx = -2; dx <= 2; dx++) for (let dy = -1; dy <= 1; dy++) if (dx * dx + dy * dy <= 5) GRAVEL.push({ c: cx + dx, r: cy + dy, a: 0.4, rock: true });
+      }
+      function drawGravelTop() {
+        for (const g of GRAVEL) plot(g.c, g.r, g.rock ? '#8ea3b0' : '#c9b18a', g.a);
+      }
+      function drawDecorTop(t) {
+        // 气泡石
+        const bc = Math.round(depthRow(0.5));
+        plot(205, bc, '#8fd8ff', 0.7); plot(204, bc, '#8fd8ff', 0.3); plot(206, bc, '#8fd8ff', 0.3);
+        if (Math.sin(t * 3) > 0) { plot(205, bc - 1, '#cff4ff', 0.6); plot(204, bc - 1, '#cff4ff', 0.3); }
+        // 珊瑚
+        for (let dx = 0; dx < 5; dx++) { plot(120 + dx, Math.round(depthRow(0.42)), '#ff8fa3', 0.85); plot(120 + dx, Math.round(depthRow(0.42)) - 1 - (dx % 3), '#ff9db0', 0.6); }
+        // 贝壳
+        plot(152, Math.round(depthRow(0.3)), '#f2e6d6', 0.8); plot(153, Math.round(depthRow(0.3)), '#e6d5c0', 0.7); plot(151, Math.round(depthRow(0.3)) - 1, '#f2e6d6', 0.5);
+      }
+      function drawCaustics(t) {
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 3; i++) {
+          const cx = ((Math.sin(t * 0.11 + i * 2) * 0.5 + 0.5) * 0.7 + 0.1 + i * 0.22) * W;
+          const cy = ((Math.cos(t * 0.09 + i * 1.7) * 0.5 + 0.5) * 0.6 + 0.2) * H;
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 160);
+          g.addColorStop(0, 'rgba(150,225,255,0.05)'); g.addColorStop(1, 'rgba(150,225,255,0)');
+          ctx.fillStyle = g; ctx.fillRect(cx - 160, cy - 160, 320, 320);
+        }
+        ctx.restore();
+      }
+      function drawFishTop(f, t) {
+        const s = scale(f.growth), rx = 5 * s, ry = 2 * s, cx = Math.round(f.x / CELL), cy = Math.round(depthRow(f.d) + Math.sin(t * 1.4 + f.phase) * 0.6);
+        const zNorm = Math.max(0, Math.min(1, (f.z - 100) / 360));
+        // 影子：越靠近水面越向后方偏、越淡
+        const shRow = cy - Math.round(zNorm * 3);
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -Math.ceil(rx); dx <= Math.ceil(rx); dx++) { const nx = dx / rx, ny = dy / ry; if (nx * nx + ny * ny <= 1) plot(cx + dx + 1, shRow + dy, '#000000', 0.14); }
+        const wag = Math.sin(t * f.wag + f.phase) * 0.9;
+        // 尾
+        plot(cx - f.dir * Math.round(rx) - 1, cy + Math.round(wag), f.sp.tail, 0.9);
+        plot(cx - f.dir * Math.round(rx) - 1, cy - Math.round(wag), f.sp.tail, 0.9);
+        // 身体
+        for (let dy = -Math.ceil(ry); dy <= Math.ceil(ry); dy++) for (let dx = -Math.ceil(rx); dx <= Math.ceil(rx); dx++) { const nx = dx / rx, ny = dy / ry, d = nx * nx + ny * ny; if (d <= 1) plot(cx + f.dir * dx, cy + dy, d > 0.72 ? f.sp.hi : f.sp.main, (d > 0.92 ? 0.6 : 0.98)); }
+        // 头 + 背线
+        plot(cx + f.dir * Math.round(rx), cy, f.sp.hi, 0.9);
+        for (let dx = -Math.ceil(rx * 0.5); dx <= Math.ceil(rx * 0.5); dx++) plot(cx + f.dir * dx, cy, f.sp.main, 0.5);
+        // 胸鳍
+        plot(cx - f.dir, cy + Math.ceil(ry), f.sp.hi, 0.5); plot(cx - f.dir, cy - Math.ceil(ry), f.sp.hi, 0.5);
+      }
+      function drawBubblesTop(t) {
+        for (let i = 0; i < 5; i++) {
+          const phase = (t * 0.5 + i * 0.37) % 1, rad = 1 + Math.round(phase * 4);
+          const cx = 40 + i * 45 + Math.round(Math.sin(t + i) * 3), cy = Math.round(depthRow(0.2 + (i % 3) * 0.28));
+          const a = 0.5 * (1 - phase);
+          for (let k = 0; k < 6; k++) { const ang = (k / 6) * Math.PI * 2; plot(cx + Math.round(Math.cos(ang) * rad), cy + Math.round(Math.sin(ang) * rad * 0.6), '#cff4ff', a); }
+        }
+      }
+
+      /* ---------- 访客 ---------- */
+      function drawVisitorSide(v, t) {
+        const cx = Math.round(v.x / CELL), cy = Math.round(v.z / CELL);
+        if (v.kind === 'turtle') {
+          // 壳：前后低、中间高的半椭圆穹顶，底部平（腹甲线）
+          const rx = 4, ry = 3;
+          for (let x = -rx; x <= rx; x++) {
+            const top = Math.round(ry * Math.sqrt(Math.max(0, 1 - (x / rx) * (x / rx))));
+            for (let y = top; y >= 0; y--) {
+              const col = y === top ? '#4a9a6a' : y === 0 ? '#2f6b47' : '#3a8a5a';
+              plot(cx + v.dir * x, cy - y, col, 0.96);
+            }
+          }
+          plot(cx + v.dir * (rx + 1), cy - 1, '#5aa06e', 1);
+          plot(cx + v.dir * (rx + 2), cy - 1, '#5aa06e', 0.8);
+          plot(cx + v.dir * (rx + 1), cy - 2, '#0c1f14', 1); // 眼
+          const f = Math.round(Math.sin(t * 4 + v.phase) * 1);
+          plot(cx + v.dir * (rx - 2), cy + 1 + f, '#4aa06e', 0.85);
+          plot(cx + v.dir * (rx - 3), cy + 1 + f, '#4aa06e', 0.6);
+          plot(cx - v.dir * (rx - 2), cy + 1 - f, '#4aa06e', 0.85);
+          plot(cx - v.dir * (rx - 3), cy + 1 - f, '#4aa06e', 0.6);
+        } else if (v.kind === 'ufo') {
+          // 实心飞碟：扁椭圆盘 + 穹顶 + 底部灯
+          const rx = 4;
+          for (let x = -rx; x <= rx; x++) {
+            const half = Math.round(1.2 * Math.sqrt(Math.max(0, 1 - (x / rx) * (x / rx))));
+            for (let y = -half; y <= half; y++) {
+              const col = y === half ? '#d4e4f0' : y === -half ? '#8aa3b8' : '#a9bfd1';
+              plot(cx + x, cy + y, col, 0.96);
+            }
+          }
+          plot(cx, cy - 2, '#e8f4ff', 1);
+          plot(cx - 1, cy - 1, '#e8f4ff', 0.9);
+          plot(cx + 1, cy - 1, '#e8f4ff', 0.9);
+          const blink = Math.floor(t * 3 + v.phase) % 3;
+          for (let i = 0; i < 3; i++) plot(cx - 2 + i * 2, cy + 2, i === blink ? '#ffd166' : '#ff5f7a', 0.95);
+        }
+      }
+      function drawVisitorTop(v, t) {
+        const cx = Math.round(v.x / CELL), cy = Math.round(depthRow(v.depth));
+        if (v.kind === 'turtle') {
+          // 俯视：实心椭圆壳 + 甲片纹 + 头 + 四鳍
+          for (let y = -3; y <= 3; y++) for (let x = -4; x <= 4; x++) { const nx = x / 4, ny = y / 3, d = nx * nx + ny * ny; if (d <= 1) plot(cx + v.dir * x, cy + y, d > 0.72 ? '#4a9a6a' : '#35774f', 0.96); }
+          for (let x = -1; x <= 1; x++) plot(cx + v.dir * x, cy, '#2f6b47', 0.8);
+          plot(cx + v.dir * 5, cy, '#5aa06e', 1);
+          plot(cx + v.dir * 6, cy, '#5aa06e', 0.8);
+          const f = Math.round(Math.sin(t * 4 + v.phase) * 1);
+          for (const s of [1, -1]) {
+            plot(cx + v.dir * 2, cy + s * 3 + f, '#4aa06e', 0.85);
+            plot(cx + v.dir * 3, cy + s * 4, '#4aa06e', 0.6);
+            plot(cx - v.dir * 2, cy + s * 3 - f, '#4aa06e', 0.85);
+            plot(cx - v.dir * 3, cy + s * 4, '#4aa06e', 0.6);
+          }
+        } else if (v.kind === 'ufo') {
+          // 俯视：实心飞碟盘 + 中心穹顶 + 环绕灯
+          for (let y = -3; y <= 3; y++) for (let x = -4; x <= 4; x++) { const nx = x / 4, ny = y / 3, d = nx * nx + ny * ny; if (d <= 1) plot(cx + x, cy + y, d > 0.55 ? '#a9bfd1' : '#8aa3b8', 0.96); }
+          plot(cx, cy, '#e8f4ff', 1);
+          const blink = Math.floor(t * 3 + v.phase) % 4;
+          for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2 + 0.4; plot(cx + Math.round(Math.cos(a) * 3.4), cy + Math.round(Math.sin(a) * 2.4), i === blink ? '#ffd166' : '#ff5f7a', 0.95); }
+          // 水面光环（淡）
+          for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; plot(cx + Math.round(Math.cos(a) * 5.5), cy + Math.round(Math.sin(a) * 3.2), '#8fd8ff', 0.22); }
+        }
+      }
+
+      /* ---------- 循环 ---------- */
+      function stepFish(f, dt) {
+        if (Math.hypot(f.tx - f.x, f.tz - f.z) < 26) { f.tx = 260 + Math.random() * (W - 520); f.tz = 140 + Math.random() * 280; f.td = 0.15 + Math.random() * 0.7; }
+        const dx = f.tx - f.x, dz = f.tz - f.z, dd = f.td - f.d, dist = Math.hypot(dx, dz) || 1, speed = 26;
+        f.x += (dx / dist) * speed * dt; f.z += (dz / dist) * speed * dt; f.d += Math.sign(dd) * Math.min(Math.abs(dd), 0.3 * dt);
+        if (Math.abs(dx) > 4) f.dir = dx > 0 ? 1 : -1;
+        f.z = Math.max(130, Math.min(430, f.z)); f.d = Math.max(0.1, Math.min(0.9, f.d));
+      }
+      function stepVisitors(dt) {
+        for (const v of visitors) {
+          if (v.kind === 'ufo' && v.hoverT > 0) { v.hoverT -= dt; continue; }
+          v.x += v.dir * VISITORS[v.kind].speed * dt;
+          v.t += dt;
+          if (v.kind === 'ufo' && Math.random() < dt * 0.08) v.hoverT = 1.2;
+        }
+        visitors = visitors.filter((v) => v.x > -80 && v.x < W + 80);
+        nextVisit -= dt;
+        if (nextVisit <= 0 && visitors.length < 1) { spawnVisitor(Math.random() > 0.5 ? 'turtle' : 'ufo'); nextVisit = 9 + Math.random() * 6; }
+      }
+
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        const t = now / 1000;
+        for (const f of fish) stepFish(f, dt);
+        stepVisitors(dt);
+
+        ctx.clearRect(0, 0, W, H); ctx.drawImage(bg, 0, 0);
+        blctx.clearRect(0, 0, bloom.width, bloom.height);
+
+        if (view === 'side') {
+          drawWaterSide(t); drawPlantsSide(t);
+          for (const f of fish) drawFishSide(f, t);
+          for (const v of visitors) drawVisitorSide(v, t);
+        } else {
+          drawRimTop(); drawGravelTop(); drawCaustics(t); drawDecorTop(t); drawPlantsTop(t); drawBubblesTop(t);
+          for (const f of fish) drawFishTop(f, t);
+          for (const v of visitors) drawVisitorTop(v, t);
+        }
+
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.62; ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(bloom, 0, 0, W, H); ctx.restore();
+        requestAnimationFrame(frame);
+      }
+
+      /* ---------- 交互 ---------- */
+      function setView(v) {
+        view = v;
+        document.getElementById('viewLabel').textContent = v === 'side' ? '顶视' : '侧视';
+        document.getElementById('hint').innerHTML = v === 'side' ? '<b>点水面撒食</b> · 悬停鱼看名字 · 按 V 切视角' : '<b>俯视鱼缸</b> · 点水面撒食 · 按 V 切视角';
+        document.querySelectorAll('.devbar [data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
+      }
+      document.getElementById('toggleView').onclick = () => setView(view === 'side' ? 'top' : 'side');
+      document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'v') setView(view === 'side' ? 'top' : 'side'); });
+      document.getElementById('changeWater').onclick = () => {};
+      document.querySelector('.devbar').addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.t) { themeKey = b.dataset.t; T = THEMES[themeKey]; buildBackground(); document.querySelectorAll('.devbar [data-t]').forEach((x) => x.classList.toggle('on', x === b)); }
+        else if (b.dataset.view) setView(b.dataset.view);
+        else if (b.dataset.act === 'visit') spawnVisitor(Math.random() > 0.5 ? 'turtle' : 'ufo');
+      });
+      const stage = document.querySelector('.stage');
+      const fit = () => { const s = Math.min(1, (innerWidth - 24) / 2441, (innerHeight - 24) / 526); stage.style.zoom = s < 1 ? String(s) : ''; };
+      addEventListener('resize', fit); fit();
+
+      buildBackground();
+      setView(view);
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

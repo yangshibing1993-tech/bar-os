@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "source": "Windows executable resources",
+  "apps": {
+    "example": {
+      "id": "example",
+      "name": "示例应用",
+      "processName": "Example.exe",
+      "executablePath": "C:\\Path\\To\\Example.exe",
+      "ok": true,
+      "icon": "assets/icons/example.png",
+      "width": 256,
+      "height": 256,
+      "error": null
+    }
+  }
+}

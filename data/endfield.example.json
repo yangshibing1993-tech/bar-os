@@ -1,0 +1,21 @@
+{
+  "status": "OFFLINE",
+  "name": "",
+  "level": 0,
+  "sanity": 0,
+  "sanityMax": 0,
+  "recover": "",
+  "daily": [0, 0],
+  "weekly": [0, 0],
+  "pass": [0, 0],
+  "pool": "",
+  "pity": 0,
+  "guarantee": "",
+  "total": 0,
+  "six": 0,
+  "average": 0,
+  "weaponPity": 0,
+  "pulls": [],
+  "gachaNote": "寻访记录还需要游戏内授权",
+  "updatedAt": null
+}

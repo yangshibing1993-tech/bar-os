@@ -1,0 +1,45 @@
+{
+  "name": "bar-os",
+  "version": "1.0.0",
+  "description": "BAR/OS —— 面向 2560×720 横条副屏的桌面看板（.NET WPF + WebView2 外壳，单文件 index.html 前端）",
+  "license": "MIT",
+  "type": "module",
+  "author": "yangshibing1993-tech and BAR/OS contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yangshibing1993-tech/bar-os.git"
+  },
+  "homepage": "https://github.com/yangshibing1993-tech/bar-os",
+  "bugs": {
+    "url": "https://github.com/yangshibing1993-tech/bar-os/issues"
+  },
+  "keywords": [
+    "desktop-widget",
+    "secondary-display",
+    "dashboard",
+    "wpf",
+    "webview2",
+    "glassmorphism",
+    "ultrawide"
+  ],
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "collect:projects": "node collectors/agent-projects.mjs",
+    "collect:local": "node collectors/agent-local-usage.mjs",
+    "collect:api": "node collectors/collect-api-usage.mjs",
+    "collect:icons": "node collectors/collect-app-icons.mjs",
+    "collect:endfield": "node collectors/endfield.mjs",
+    "check:core": "node validate-core.mjs",
+    "validate:cards": "node validate-card-system.mjs",
+    "validate:aquarium": "node validate-aquarium.mjs",
+    "validate:aquarium3d": "node validate-aquarium3d.mjs",
+    "check:design": "npm run format:check && npm run check:core && npm run validate:cards",
+    "format": "prettier --write index.html \"validate-*.mjs\" \"tests/*.mjs\" package.json .prettierrc.json",
+    "format:check": "prettier --check index.html \"validate-*.mjs\" \"tests/*.mjs\" package.json .prettierrc.json"
+  },
+  "devDependencies": {
+    "playwright-core": "1.64.1",
+    "prettier": "^3.9.10",
+    "vite": "^7.1.0"
+  }
+}

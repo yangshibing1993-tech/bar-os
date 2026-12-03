@@ -1,0 +1,7 @@
+{
+  "example": {
+    "name": "示例应用",
+    "processName": "Example.exe",
+    "executablePath": "C:\\Path\\To\\Example.exe"
+  }
+}

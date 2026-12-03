@@ -1,0 +1,1 @@
+window.BAROS_DOCK_ICONS=Object.freeze({"kimi":"assets/icons/kimi.png","cursor":"assets/icons/cursor.png","blender":"assets/icons/blender.png","tabbit":"assets/icons/tabbit.png","wechat":"assets/icons/wechat.png","wecom":"assets/icons/wecom.png","qqmusic":"assets/icons/qqmusic.png","explorer":"assets/icons/explorer.png"});
